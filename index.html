@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divulgação de Resultados 2026 | E.E. Dr. João Leite de Barros</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="logo-jlb.png" />
+  <style>
+    :root {
+      --verde-escuro: #064e22;
+      --verde-principal: #0a6e31;
+      --verde-medio: #118a40;
+      --verde-claro: #e7f6ed;
+      --amarelo-ouro: #d9cc21;
+      --amarelo-claro: #fef9c3;
+      --amarelo-texto: #854d0e;
+      --vermelho-claro: #fee2e2;
+      --vermelho-texto: #991b1b;
+      --fundo: #f3f6f4;
+      --superficie: #ffffff;
+      --texto-principal: #1e293b;
+      --texto-secundario: #64748b;
+      --borda: #dbe4de;
+      --sombra: 0 4px 16px rgba(6, 78, 34, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fundo);
+      color: var(--texto-principal);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* CABEÇALHO INSTITUCIONAL */
+    header {
+      background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-principal) 100%);
+      color: #ffffff;
+      border-bottom: 5px solid var(--amarelo-ouro);
+      padding: 1.75rem 1.25rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .header-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-wrapper {
+      width: 108px;
+      height: 108px;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      border: 3px solid var(--amarelo-ouro);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-wrapper img,
+    .logo-wrapper svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .header-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .header-gov {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d1fae5;
+      font-weight: 600;
+    }
+
+    .header-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 0.2rem 0;
+      letter-spacing: -0.01em;
+    }
+
+    .header-subtitle {
+      font-size: 1rem;
+      color: var(--amarelo-ouro);
+      font-weight: 600;
+    }
+
+    .header-badge {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #ffffff;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 1.75rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    /* CARDS DE RESUMO */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--superficie);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--sombra);
+      border-left: 5px solid var(--verde-principal);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stat-card.aprovados {
+      border-left-color: var(--verde-medio);
+    }
+
+    .stat-card.exame {
+      border-left-color: var(--amarelo-ouro);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--texto-secundario);
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--texto-principal);
+    }
+
+    .stat-detail {
+      font-size: 0.82rem;
+      color: var(--texto-secundario);
+    }
+
+    /* PAINEL DE FILTROS E TURMAS */
+    .controls-panel {
+      background: var(--superficie);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: var(--sombra);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--borda);
+    }
+
+    .turmas-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--texto-secundario);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .turmas-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .turma-btn {
+      background: #f1f5f9;
+      color: var(--texto-principal);
+      border: 1px solid #cbd5e1;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .turma-btn:hover {
+      background: var(--verde-claro);
+      border-color: var(--verde-principal);
+      color: var(--verde-escuro);
+    }
+
+    .turma-btn.active {
+      background: var(--verde-principal);
+      color: #ffffff;
+      border-color: var(--verde-escuro);
+      box-shadow: 0 2px 8px rgba(10, 110, 49, 0.25);
+    }
+
+    .search-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--verde-principal);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--texto-secundario);
+      pointer-events: none;
+    }
+
+    .status-filters {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .status-btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .status-btn.active[data-status="todos"] {
+      background: var(--texto-principal);
+      color: #ffffff;
+      border-color: var(--texto-principal);
+    }
+
+    .status-btn.active[data-status="Aprovado"] {
+      background: var(--verde-principal);
+      color: #ffffff;
+      border-color: var(--verde-principal);
+    }
+
+    .status-btn.active[data-status="Exame Final"] {
+      background: #b45309;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    /* AVISO DE INTERAÇÃO */
+    .helper-banner {
+      background: var(--verde-claro);
+      border: 1px solid #a7f3d0;
+      color: var(--verde-escuro);
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* TABELA DE RESULTADOS */
+    .table-card {
+      background: var(--superficie);
+      border-radius: 12px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+      border: 1px solid var(--borda);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background-color: var(--verde-escuro);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 0.95rem 1rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--borda);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background-color: #f0fdf4;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .col-chamada {
+      width: 75px;
+      font-weight: 700;
+      color: var(--texto-secundario);
+      text-align: center;
+    }
+
+    .col-codigo {
+      width: 110px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--texto-secundario);
+    }
+
+    .student-name {
+      font-weight: 700;
+      color: var(--texto-principal);
+      display: block;
+    }
+
+    .student-hint {
+      font-size: 0.76rem;
+      color: var(--verde-principal);
+      font-weight: 600;
+    }
+
+    .badge-turma {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-aprovado {
+      background-color: var(--verde-claro);
+      color: var(--verde-escuro);
+      border: 1px solid #86efac;
+    }
+
+    .badge-exame {
+      background-color: var(--amarelo-claro);
+      color: var(--amarelo-texto);
+      border: 1px solid #fde047;
+    }
+
+    .badge-retido {
+      background-color: var(--vermelho-claro);
+      color: var(--vermelho-texto);
+      border: 1px solid #fca5a5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--texto-secundario);
+    }
+
+    /* MODAL DETALHES DO ESTUDANTE */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      border-top: 6px solid var(--verde-principal);
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--borda);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      color: var(--verde-escuro);
+      line-height: 1.3;
+    }
+
+    .modal-close {
+      background: #e2e8f0;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #cbd5e1;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .detail-item {
+      background: #f8fafc;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+    }
+
+    .detail-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--texto-secundario);
+      font-weight: 700;
+    }
+
+    .detail-item strong {
+      font-size: 0.95rem;
+      color: var(--texto-principal);
+    }
+
+    .disciplinas-box {
+      padding: 1.1rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--borda);
+    }
+
+    .disciplinas-box.aprovado {
+      background: var(--verde-claro);
+      border-color: #86efac;
+      color: var(--verde-escuro);
+    }
+
+    .disciplinas-box.exame {
+      background: #fffbeb;
+      border-color: #fde047;
+    }
+
+    .disciplinas-box.retido {
+      background: var(--vermelho-claro);
+      border-color: #fca5a5;
+    }
+
+    .disciplinas-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .disc-tag {
+      background: #ffffff;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .disc-tag.falta {
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--borda);
+      text-align: right;
+    }
+
+    .btn-fechar {
+      background: var(--verde-principal);
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-fechar:hover {
+      background: var(--verde-escuro);
+    }
+
+    /* RODAPÉ */
+    footer {
+      background: var(--verde-escuro);
+      color: #d1fae5;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      border-top: 4px solid var(--amarelo-ouro);
+    }
+
+    @media (max-width: 640px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header-title {
+        font-size: 1.35rem;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo-wrapper" id="logoContainer">
+        <!-- A imagem logo-jlb.png será carregada aqui; se não existir, exibe o SVG abaixo -->
+      </div>
+      <div class="header-info">
+        <div class="header-gov">Estado de Mato Grosso do Sul • Secretaria de Estado de Educação</div>
+        <h1 class="header-title">ESCOLA ESTADUAL DR. JOÃO LEITE DE BARROS</h1>
+        <div class="header-subtitle">Divulgação Oficial do Conselho de Classe Final — Ano Letivo 2026</div>
+        <span class="header-badge">Corumbá - MS • Ensino Fundamental e Ensino Médio</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INDICADORES -->
+    <section class="stats-grid" aria-label="Resumo quantitativo">
+      <div class="stat-card">
+        <span class="stat-label">Estudantes Ativos</span>
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-detail" id="statTurmaLabel">Todas as turmas</span>
+      </div>
+      <div class="stat-card aprovados">
+        <span class="stat-label">Aprovados</span>
+        <span class="stat-value" id="statAprovados" style="color: var(--verde-principal);">0</span>
+        <span class="stat-detail" id="statAprovadosPct">0% da seleção</span>
+      </div>
+      <div class="stat-card exame">
+        <span class="stat-label">Exame Final / Retidos</span>
+        <span class="stat-value" id="statExame" style="color: #b45309;">0</span>
+        <span class="stat-detail" id="statExamePct">0% da seleção</span>
+      </div>
+    </section>
+
+    <!-- CONTROLES DE FILTRO -->
+    <section class="controls-panel" aria-label="Filtros de busca">
+      <span class="turmas-label">Selecione a Turma:</span>
+      <div class="turmas-tabs" id="turmasTabs"></div>
+
+      <div class="search-filter-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Buscar por nome do estudante ou código..." autocomplete="off" />
+        </div>
+        <div class="status-filters" id="statusFilters">
+          <button type="button" class="status-btn active" data-status="todos">Todos</button>
+          <button type="button" class="status-btn" data-status="Aprovado">✅ Aprovados</button>
+          <button type="button" class="status-btn" data-status="Exame Final">⚠️ Exame Final / Retidos</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="helper-banner">
+      <span>ℹ️</span>
+      <span><strong>Dica:</strong> Clique sobre o nome de qualquer estudante na lista abaixo para visualizar o boletim detalhado e os componentes curriculares em Exame Final.</span>
+    </div>
+
+    <!-- TABELA DE ESTUDANTES -->
+    <section class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-chamada">Nº</th>
+              <th class="col-codigo">Código</th>
+              <th>Nome do Estudante</th>
+              <th>Turma</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" style="display: none;">
+        Nenhum estudante encontrado com os filtros selecionados.
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DETALHES -->
+  <div class="modal-overlay" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalStudentName">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalStudentName">Nome do Estudante</h2>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar janela">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span>Turma / Etapa</span>
+            <strong id="modalTurma">-</strong>
+          </div>
+          <div class="detail-item">
+            <span>Código / Nº Chamada</span>
+            <strong id="modalCodigoChamada">-</strong>
+          </div>
+        </div>
+        <div class="disciplinas-box" id="modalDisciplinasBox">
+          <span class="disciplinas-title" id="modalStatusTitle">Situação Final</span>
+          <div id="modalDisciplinasContent"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-fechar" id="footerCloseBtn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Escola Estadual Dr. João Leite de Barros</strong> • Corumbá - MS<br />
+    Dados extraídos das Atas Oficiais de Conselho de Classe (Dezembro de 2026)
+  </footer>
+
+  <script>
+    // Coloque o arquivo "logo-jlb.png" na mesma pasta deste HTML ou cole uma string Base64 aqui:
+    const LOGO_OFICIAL_URL = "logo-jlb.png";
+
+    const FALLBACK_SVG_LOGO = `
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Brasão E.E. Dr. João Leite de Barros">
+        <circle cx="100" cy="100" r="95" fill="#0a6e31"/>
+        <circle cx="100" cy="100" r="74" fill="#ffffff"/>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="#d9cc21" stroke-width="6" stroke-dasharray="175 35" stroke-dashoffset="70"/>
+        <text x="100" y="38" text-anchor="middle" fill="#0a6e31" font-family="Arial, sans-serif" font-weight="900" font-size="13">1954</text>
+        <text x="100" y="108" text-anchor="middle" fill="#0a6e31" font-family="Georgia, serif" font-weight="900" font-size="34">JLB</text>
+        <text x="100" y="130" text-anchor="middle" fill="#064e22" font-family="Arial, sans-serif" font-weight="700" font-size="10">CORUMBÁ - MS</text>
+      </svg>
+    `;
+
+    function carregarLogo() {
+      const container = document.getElementById("logoContainer");
+      const img = new Image();
+      img.src = LOGO_OFICIAL_URL;
+      img.alt = "Brasão Escola Estadual Dr. João Leite de Barros";
+      img.onload = () => {
+        container.innerHTML = "";
+        container.appendChild(img);
+      };
+      img.onerror = () => {
+        container.innerHTML = FALLBACK_SVG_LOGO;
+      };
+    }
+
+    // DADOS DOS ESTUDANTES ATIVOS ("EM CURSO") EXTRAÍDOS DAS ATAS OFICIAIS
+    const ESTUDANTES = [
+      // ================= 7º ANO A - ENSINO FUNDAMENTAL =================
+      { codigo: "1461927", chamada: 1, nome: "ADRYANN LEONARDO ALGARANA DA SILVA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1413911", chamada: 2, nome: "AQUILIS MELO DA SILVA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1452223", chamada: 3, nome: "BRYAN HENRIQUE ALVES CAVALHEIRO", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1408798", chamada: 5, nome: "DAVI LUIZ SILVA DE OLIVEIRA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1421235", chamada: 6, nome: "ELOISA SANTOS DE OLIVEIRA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1046645", chamada: 8, nome: "ESTEFANI CAMPOS DA SILVA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1371417", chamada: 9, nome: "GEAN VITOR CONCEIÇÃO GUTIERREZ", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1417029", chamada: 12, nome: "JUAN CARLOS ESCOBAR CALLE", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1362902", chamada: 13, nome: "KAIQUE OSAPI MARTINS DE MOURA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1399907", chamada: 16, nome: "RAYARA DA SILVA CAMARGO", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1475645", chamada: 18, nome: "MARIA EDUARDA BRUNO ANTUNES", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["LRM (Língua Portuguesa/Redação)"] },
+      { codigo: "1478470", chamada: 20, nome: "ALEXIA GALHARTE BARBOSA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1428775", chamada: 21, nome: "ANA BEATRIS CARVALHO CAVAÑA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "971860", chamada: 25, nome: "VITÓRIA APARECIDA LEITE OLIVEIRA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1393167", chamada: 26, nome: "MIRELLA REINALDI ATILLA DA SILVA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1196622", chamada: 27, nome: "LORRAYNNY VICTORIA NASCIMENTO DA SILVA", turma: "7º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Língua Portuguesa", "Matemática", "LRM"] },
+
+      // ================= 8º ANO A - ENSINO FUNDAMENTAL =================
+      { codigo: "1361241", chamada: 1, nome: "ALEXIA NATHACHA DE ARRUDA BRUNO", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1417472", chamada: 2, nome: "ANA JULIA SANTOS SALINAS DA SILVA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1413627", chamada: 3, nome: "ARIANE ALICE ARRUDA DE SOUZA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1381059", chamada: 5, nome: "BRUNO SUMIYOSHI ALVES FILHO", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1372804", chamada: 6, nome: "DAVI THALES DE ALMEIDA ANDRADE", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1466163", chamada: 8, nome: "HAYLA GABRIELLY DE ARAÚJO LOURENÇO", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Matemática"] },
+      { codigo: "1389718", chamada: 9, nome: "JOÃO CARLOS CORREA DE OLIVEIRA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Matemática"] },
+      { codigo: "1359736", chamada: 10, nome: "LAYANE VICTORIA GOMES DA SILVA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Matemática"] },
+      { codigo: "1419561", chamada: 11, nome: "LAYSA CRISTINY MORAES DA SILVA CANDIA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1418892", chamada: 12, nome: "LOHAINY SOARES SURUBI", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Ciências", "CNC", "LRM", "Matemática"] },
+      { codigo: "1377380", chamada: 15, nome: "MIKAELA APARECIDA DUARTE DA SILVA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1419615", chamada: 16, nome: "PAULO HIAGO COLARES NEGREIROS DE ALMEIDA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1399943", chamada: 18, nome: "SARA VITORIA DA SILVA CAMARGO", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1362805", chamada: 19, nome: "SILVIA DA SILVA ALMEIDA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1352400", chamada: 20, nome: "SOFIA LOPES GOMES", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1313862", chamada: 22, nome: "TEYLOR XAVIER CORREIA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1313846", chamada: 23, nome: "THALES XAVIER CORREIA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "909639", chamada: 24, nome: "THIAGO HENRIQUE MORAES DA SILVA CÂNDIA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1439708", chamada: 26, nome: "HELENA CRISTINA ALVES DOS SANTOS", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1475785", chamada: 29, nome: "LAÍS LARISSA PRESTES BRANDÃO MONGENOT", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1424258", chamada: 35, nome: "VINICIUS GODOY PEREIRA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Inglês", "Retido por faltas"], retidoFalta: true },
+      { codigo: "1483175", chamada: 37, nome: "LORENZO JULIANO PAES LEME PITANGA DE ARAUJO CORREA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1485937", chamada: 40, nome: "PEDRO SILVESTRE LEITE DUARTE", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1486903", chamada: 41, nome: "GABRIELLA VARANIS DA SILVA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1478200", chamada: 43, nome: "SAMUEL ROA BRITO", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1140992", chamada: 44, nome: "VITOR HUGO GOMES ASSUNÇÃO DA SILVA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Língua Portuguesa", "Ciências"] },
+      { codigo: "1461282", chamada: 45, nome: "MARIA EDUARDA MARIANO FUTIA", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1413371", chamada: 46, nome: "PAULO ANTONIO CAMPOS MENDES", turma: "8º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+
+      // ================= 9º ANO A - ENSINO FUNDAMENTAL =================
+      { codigo: "1311960", chamada: 1, nome: "ALLAN ALLYSON ARRUDA DE SOUZA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Matemática", "Ciências", "LRM"] },
+      { codigo: "1292005", chamada: 7, nome: "DAFNE MARIANE DA SILVA BRUNO", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "958213", chamada: 8, nome: "DAVIDSON SAAVEDRA SOUZA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1462092", chamada: 9, nome: "EDSON DE OLIVEIRA ROMERO", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1314846", chamada: 10, nome: "ESTHER HERRERA CONTRERA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1317879", chamada: 11, nome: "FERNANDO ESCOBAR CALLE", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["LRM"] },
+      { codigo: "1467391", chamada: 12, nome: "FERNANDO HENRIQUE DE OLIVEIRA RAMOS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1457836", chamada: 13, nome: "FLÁVIO CHALIS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Matemática", "Ciências", "LRM"] },
+      { codigo: "886998", chamada: 14, nome: "ISAÍAS HERRERA CORREIA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1456460", chamada: 15, nome: "JEAN GABRYEL NASCIMENTO GARCIA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1442889", chamada: 17, nome: "JUAN NETO FERNANDES LEMOS VEIZAGAS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1317240", chamada: 18, nome: "KEYVISON CAUA VEIGA PERES", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["LRM"] },
+      { codigo: "1065388", chamada: 20, nome: "MARIANA GONÇALVES CORREA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1328383", chamada: 21, nome: "MIGUEL SEBASTIÃO DA CRUZ ARRUDA JUNIOR", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1311698", chamada: 22, nome: "MILENA DE MOURA GODOI", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1467347", chamada: 24, nome: "PAULO HENRIQUE DE OLIVEIRA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1314637", chamada: 26, nome: "SAMUEL RONNY PEÑA PADILHA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1336713", chamada: 27, nome: "VICTORIA RAPHAELLY SOUZA NUNES", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["LRM"] },
+      { codigo: "1318783", chamada: 28, nome: "WALLASIN ANDREY ESTRA DA SILVA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Língua Portuguesa", "Matemática", "CNC", "Ciências", "LRM", "Produção Textual"] },
+      { codigo: "1470337", chamada: 30, nome: "JOÃO BRUNO PADILLA PERICON", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1398486", chamada: 31, nome: "MONIQUE EDUARDA DE OLIVEIRA RIPARI", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1473248", chamada: 33, nome: "GUSTAVO HENRIQUE DO CARMO MARTINS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1409568", chamada: 34, nome: "HUDDY GABRIELLA THEREZA DE OLIVEIRA DIAS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1373192", chamada: 36, nome: "MIKAELLA PEREIRA DA SILVA NAKAZONE", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1213605", chamada: 43, nome: "DIOGO DE ASSIS FRANÇA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1004835", chamada: 44, nome: "JEAN CARLOS GALEANO DA SILVA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1130011", chamada: 45, nome: "ADRYAN GUTIERREZ VARGAS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1486068", chamada: 46, nome: "MARIANA BRITO FEITOSA", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1438344", chamada: 47, nome: "MARCO MATHEUS DA SILVA GUEDES", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1463203", chamada: 48, nome: "ANGELA BEATRIZ DE SOUZA SANTOS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Matemática", "Geografia", "Inglês", "Ciências", "CHS", "LRM", "Produção Textual"] },
+      { codigo: "1312069", chamada: 49, nome: "JULIO CEZAR DE SOUZA PESSOA SANCHES", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1434436", chamada: 50, nome: "CHRISTIAN GABRIEL DOS REIS ZORIO", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Exame Final", disciplinas: ["Matemática", "Língua Portuguesa", "Ciências", "LRM"] },
+      { codigo: "1363195", chamada: 51, nome: "CARLOS EDUARDO HURTADO RAMOS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+      { codigo: "1363214", chamada: 52, nome: "WENDREW ASLLAN HURTADO RAMOS", turma: "9º Ano A", etapa: "Ensino Fundamental", status: "Aprovado", disciplinas: [] },
+
+      // ================= 1º ANO A - ENSINO MÉDIO =================
+      { codigo: "1411075", chamada: 3, nome: "ALLYFFER ASSAD MENDES", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "983567", chamada: 4, nome: "ANA FLÁVIA DA SILVA MIRANDA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1303206", chamada: 5, nome: "ANA GABRIELA CARVALHO ROMAGNOLO", turma: "1º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Inglês", "Biologia", "Geometria", "História", "Arte", "Física", "Matemática"] },
+      { codigo: "1295532", chamada: 6, nome: "ANDRYW RODRIGUES DE OLIVEIRA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1413458", chamada: 8, nome: "BRAYAN BENJAMIN AJNO ORELLANA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "844277", chamada: 9, nome: "DANIEL EVANGELISTA SORRILHA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1423561", chamada: 10, nome: "DARYCK FELLYPE CHIRIMANI DA SILVA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1360411", chamada: 12, nome: "DIOGO GERMANO DOS SANTOS SEI", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "931578", chamada: 14, nome: "EMANUELLY EVANGELISTA SORRILHA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1335328", chamada: 15, nome: "FLÁVIA EDUARDA DE ALMEIDA SILVA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1052655", chamada: 16, nome: "GABRIEL LIMA RODRIGUES", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1301983", chamada: 17, nome: "GEANY VITORIA CONCEIÇÃO GUTIERREZ", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1260508", chamada: 18, nome: "HELOISA DA SILVA CONCEIÇÃO", turma: "1º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Física"] },
+      { codigo: "939751", chamada: 19, nome: "ISABELY KELLY MACIEL PEREIRA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Física"] },
+      { codigo: "1005743", chamada: 21, nome: "IZAQUIEL DA SILVA CRUZ VERA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1412838", chamada: 22, nome: "LUCAS KAUA DE OLIVEIRA GUSSACE", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1426784", chamada: 23, nome: "LUCAS VINICIUS PEREIRA FLORIANO", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1290781", chamada: 24, nome: "LUIZA LOPES GOMES", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1417280", chamada: 26, nome: "MARIA RENIL RAMIREZ DOS SANTOS", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1368295", chamada: 27, nome: "MICKAELLY LUANY CAMPOS GUTIERRI", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1286662", chamada: 28, nome: "NICOLLY RIBEIRO DA SILVA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1061344", chamada: 31, nome: "YASMIN BRUNO ANTUNES", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1398590", chamada: 32, nome: "ANTONY BRIAN RIPARI DE OLIVEIRA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1361869", chamada: 35, nome: "PAOLA SOFIA DA SILVA DE SOUZA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Física"] },
+      { codigo: "1420425", chamada: 36, nome: "GABRIEL AARON CASTRO ROCHA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1366073", chamada: 39, nome: "LUANA GEMIO DUARTE", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1019550", chamada: 40, nome: "LARISSA ESTER ORTIZ AMARAL", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1405097", chamada: 42, nome: "ESCARLET VACA VACA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1323509", chamada: 43, nome: "TACILLA VITÓRIA NASCIMENTO FERREIRA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1233049", chamada: 44, nome: "EVELYN VICTORIA HAUCK DE SOUSA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1256085", chamada: 45, nome: "DIEGO AGUILAR DUTRA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1269130", chamada: 46, nome: "JOÃO PEDRO LEONCIO SOARES", turma: "1º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Retido por falta"], retidoFalta: true },
+      { codigo: "1035199", chamada: 48, nome: "ANTONY FELIPE DOS SANTOS DAS NEVES", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1023884", chamada: 49, nome: "WILLIAN DA SILVA AZEVEDO", turma: "1º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Retido por falta"], retidoFalta: true },
+      { codigo: "1411159", chamada: 50, nome: "RAFHAELLA FERNANDES CAVALCANTE", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1439238", chamada: 51, nome: "GUSTAVO AMORIM DA SILVA", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1486756", chamada: 52, nome: "NICOLE ORRO DE CAMPOS NUNES XAVIER", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1298910", chamada: 53, nome: "ARMANDO GEHAD BRITO SALEH", turma: "1º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+
+      // ================= 1º ANO B - ENSINO MÉDIO =================
+      { codigo: "1104817", chamada: 1, nome: "ANA MIRELLA DE SOUZA PEREIRA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1317781", chamada: 2, nome: "ANA RAFAELLY DE OLIVEIRA RAMIRES", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1418276", chamada: 3, nome: "ARIADYNE SALES RODRIGUES MOREIRA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1328652", chamada: 4, nome: "ERICK BARROS FERNANDES", turma: "1º Ano B", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Física", "Sociologia"] },
+      { codigo: "1041983", chamada: 7, nome: "FERNANDO HENRIQUE SANTOS PEREIRA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "917389", chamada: 8, nome: "GABRIELLY CASSEMIRO DE ALMEIDA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1421098", chamada: 9, nome: "GABRIEL VITORIO RAMOS NAVARROS", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "864393", chamada: 10, nome: "HÉLIO SAMUEL MENDES DA SILVA TAVARES", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1413894", chamada: 11, nome: "JEFERSON DE MELO OLIVEIRA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1121426", chamada: 12, nome: "KEIRRISON DE JESUS MONTEIRO", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1466073", chamada: 13, nome: "LUCIANO FONTENELE CARVALHO CRUZ SOUZA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "920080", chamada: 14, nome: "LUIZ GUILHERME DA SILVA PADILHA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Biologia", "Química"] },
+      { codigo: "1382834", chamada: 15, nome: "LUIZ HENRIQUE DA SILVA PORTO", turma: "1º Ano B", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Retido por falta"], retidoFalta: true },
+      { codigo: "1412840", chamada: 16, nome: "MARIA ISADORA DO AMARAL SIADE", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "874496", chamada: 18, nome: "MIRIAN CAMPOS DA SILVA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1284457", chamada: 19, nome: "MYLENA DIAS DE ARRUDA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1336595", chamada: 21, nome: "RENAN MEDEIROS DE JESUS", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1426887", chamada: 22, nome: "RENE CÉSAR SILVA DE ABREU", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1261571", chamada: 23, nome: "ROBERTO RODRIGUES DE FREITAS NETO", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1315809", chamada: 24, nome: "SAMUEL JORGE DELGADO DA SILVA ALBUQUERQUE", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1307056", chamada: 25, nome: "THEYLOR ARTEAGA GOMES", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "916308", chamada: 26, nome: "VAGNER DO ESPIRITO SANTO ASSUMPÇÃO", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1014473", chamada: 27, nome: "VALENTINA CLEMENCIO DA SILVA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1418606", chamada: 28, nome: "VITOR HUGO SILVA DE OLIVEIRA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1363892", chamada: 30, nome: "WELTON JOSÉ MENDES PESSOA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "841112", chamada: 31, nome: "JOÃO VICTOR YORAN PIMENTA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1408790", chamada: 32, nome: "MYLLENA SILVA DE OLIVEIRA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1231066", chamada: 34, nome: "MARIA EDUARDA GIMENES DE JESUS", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1045542", chamada: 36, nome: "JENNY YASMIN SOARES SILVA SANTOS", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1426926", chamada: 40, nome: "DAVI GABRIEL PEREIRA LOPEZ THEOBALD", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1478166", chamada: 41, nome: "PABLO GABRIEL JESUS DE LIMA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1406555", chamada: 42, nome: "IZADORA PASSARIN DA SILVA CAMBUI", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "949862", chamada: 43, nome: "AGATHA JÚLIA CAMPOS DE ALMEIDA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1365292", chamada: 44, nome: "MANUELLA GONÇALVES DE ALMEIDA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Biologia", "Sociologia", "História", "Física", "Matemática", "Geometria", "Geografia"] },
+      { codigo: "1425648", chamada: 45, nome: "JOHANN AGUSTIN RIBEIRO FERREIRA", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1423070", chamada: 46, nome: "ANA CLARA CABRAL DOS SANTOS", turma: "1º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+
+      // ================= 2º ANO A - ENSINO MÉDIO =================
+      { codigo: "1362729", chamada: 1, nome: "ABNER FELIPE DE OLIVEIRA AMORIM", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "951981", chamada: 2, nome: "ALANA GABRIELLA RODRIGUES DOS SANTOS", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1359340", chamada: 3, nome: "AMANDA FIGUEIREDO VILALVA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1315030", chamada: 4, nome: "ANA JULIA FONTOURA BALBUENA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1216789", chamada: 5, nome: "ANA LUIZA SENA DE MEDEIROS", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1224794", chamada: 6, nome: "ANA VITÓRIA MEDEIROS MOREIRA FELIX", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1339934", chamada: 7, nome: "ANDRE LUCAS VIEIRA MENACHO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1008260", chamada: 8, nome: "BRUNNA EVELYN PREZA PEREIRA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1379628", chamada: 10, nome: "CARLOS WILLIAN DO CARMO MARTINS", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "897349", chamada: 11, nome: "CAUA GABRIEL DE ARRUDA FERNANDO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "877776", chamada: 12, nome: "DAIANE FRANÇA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1085935", chamada: 13, nome: "DURVAL PEREIRA FRADE NETO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "912773", chamada: 15, nome: "EMANUELY CRISTINI DE OLIVEIRA ARRUDA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1238533", chamada: 16, nome: "ENY SOFFIA TOLEDO COSTA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1057577", chamada: 17, nome: "ERICK PIERRI MEDEIROS", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1083606", chamada: 18, nome: "HELOYZA ROCHA LOPES", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1362177", chamada: 19, nome: "HEMILY MAYARA GILL CORREA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1222962", chamada: 20, nome: "IGOR ALVES RODRIGUES", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1357307", chamada: 21, nome: "LEONARDO JORGE MONTEIRO DE SOUZA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "945447", chamada: 22, nome: "LUAN KETHERSON AIREZ DE OLIVEIRA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1370016", chamada: 23, nome: "LUANNA AYALA DA SILVA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1315803", chamada: 24, nome: "LUCAS GABRIEL DA COSTA ARAUJO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1240921", chamada: 25, nome: "MARIA EDUARDA DA SILVA CHARUPA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1363999", chamada: 27, nome: "MARIO MARCIO DOS SANTOS CAVALCANTE FILHO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1106478", chamada: 28, nome: "NATHALLY BARCELOS FRAGOSO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1166254", chamada: 29, nome: "NELLYEND MARGARIDO DE SOUZA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1240496", chamada: 30, nome: "PEDRO HENRIQUE DO NASCIMENTO RODRIGUES", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1317786", chamada: 32, nome: "RAIANY ALANA DE MORAES ALVES", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "950617", chamada: 33, nome: "SARA LAVINIA PAREDES PILAR", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1363842", chamada: 34, nome: "VINÍCIUS PEREIRA GUIMARÃES", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1290222", chamada: 35, nome: "AMANDA GABRIELI DA SILVA REZZ", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1379162", chamada: 37, nome: "ARIADNNY GOMES DE SOUZA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Retida por falta"], retidoFalta: true },
+      { codigo: "1309392", chamada: 39, nome: "JOSELAINE DIAS DE SOUZA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Retida por falta"], retidoFalta: true },
+      { codigo: "1148435", chamada: 41, nome: "SARAH FERREIRA DA SILVA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1195342", chamada: 42, nome: "VINÍCIUS MOREIRA NAVARRO VENANCIO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1359278", chamada: 43, nome: "MARIA LUIZA SOUZA DA SILVA ALBERNAZ", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1217066", chamada: 44, nome: "LIELSON DAVI BRITTO DE FIGUEIREDO", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1347412", chamada: 45, nome: "GABRYEL RODRIGUES OLIVEIRA", turma: "2º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+
+      // ================= 2º ANO B - ENSINO MÉDIO =================
+      { codigo: "1238712", chamada: 2, nome: "ANA VITÓRIA SAMUDIO HERNANDES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1312174", chamada: 3, nome: "ANDREI WAGNER DA COSTA GOMES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1283116", chamada: 4, nome: "ANNY VIRGINIA DA SILVA E SOUSA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1320301", chamada: 5, nome: "ANY MARRIE CLARICE COSTA DE BARROS", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1052671", chamada: 6, nome: "EDILAINE LIMA RODRIGUES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1240238", chamada: 7, nome: "EMANUELLI BENITEZ DA CONCEIÇÃO", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1370694", chamada: 9, nome: "GABRIEL ALVES DE MORAES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1368338", chamada: 11, nome: "GUSTAVO AZEVEDO RIBEIRO RIPARI", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1062793", chamada: 13, nome: "JORGE MIGUEL ORTIZ DOS SANTOS ABREU", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1358434", chamada: 14, nome: "KARINE BARBOSA DE SOUZA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1362866", chamada: 15, nome: "KAROLYNE GIL BENEVIDES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1412861", chamada: 16, nome: "KAUANY VITORIA RODRIGUES DA SILVA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "955386", chamada: 17, nome: "LARISSA AJALA GARCIA NOGUEIRA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1359380", chamada: 18, nome: "LUAN VICTOR DOS SANTOS SOARES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1372500", chamada: 19, nome: "LUCAS MENDONÇA OSSINAGA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1032192", chamada: 20, nome: "LUIZA GAMARRA DA SILVA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1413167", chamada: 23, nome: "MARIA EDUARDA SANTOS CHALEGA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1361861", chamada: 25, nome: "MATHEUS SOARES ROCHA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1329433", chamada: 26, nome: "MURILO DE AMORIM PAULA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1276172", chamada: 27, nome: "NICOLY AUXILIADORA ADOR CANIDO", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1374707", chamada: 28, nome: "ODILON CHALIS", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1238417", chamada: 29, nome: "PEDRO HENRIQUE MORAES DE TOLEDO SOARES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "990134", chamada: 30, nome: "PIETRO QUEVEDO BENEVIDES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1324020", chamada: 31, nome: "RAFAELA RODRIGUES SOARES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1238393", chamada: 32, nome: "THAVINY MARIA MORAES DE TOLEDO SOARES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1251525", chamada: 33, nome: "VICTOR FELIPE MOURA MOSCIARO", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "919822", chamada: 35, nome: "VINICIUS CLEMENCIO DA SILVA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1037514", chamada: 36, nome: "RAQUEL AMANDA ARAGÃO DE BARROS", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1155900", chamada: 38, nome: "KLISTINY GALEANO DE PINHO", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1330753", chamada: 39, nome: "ALIANE VITORIA DE ALMEIDA BORDAS", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1167919", chamada: 40, nome: "IZADORA LETICIA DE MAGALHÃES ALVAREZ OJEDA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "930296", chamada: 41, nome: "CARLOS EDUARDO DO VALLE SANTANA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1198028", chamada: 42, nome: "KYARA PAULA DUARTE MARTINS", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "833125", chamada: 43, nome: "PEDRO HENRIQUE PIMENTA DE CAMPOS", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1438367", chamada: 44, nome: "TOBIAS DE SOUZA LOPES", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1173231", chamada: 45, nome: "SARA KAROLINE MARTINS DE OLIVEIRA", turma: "2º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+
+      // ================= 3º ANO A - ENSINO MÉDIO =================
+      { codigo: "1311375", chamada: 2, nome: "ALINNE LOBO RODRIGUES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1334452", chamada: 6, nome: "BRYAN GUILHERME SENTENE DIAS", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1370885", chamada: 7, nome: "CAUA JUNIOR ALVES RACHID DE MORAES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Biologia", "Química", "Matemática", "Geometria", "História", "Filosofia"] },
+      { codigo: "1177994", chamada: 10, nome: "DANIEL LEITE DAS NEVES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1325571", chamada: 13, nome: "EMANUELLY FERNANDA MANCILHA MONTEIRO", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1326016", chamada: 16, nome: "JOÃO VICTOR AMARILHO DOS SANTOS", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "946808", chamada: 17, nome: "JULIA MONTEIRO MELO", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1315260", chamada: 18, nome: "JÚLLYA LEITE DA SILVA FLORES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1322712", chamada: 20, nome: "LUAN WALTER GARCIA FLORES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1315744", chamada: 22, nome: "MARCELO EDUARDO DELGADO DE SOUZA NANTES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1314369", chamada: 23, nome: "MARIO VITOR DE SOUZA MACIEL", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1233269", chamada: 24, nome: "MAYRAH MÉDILLEY DE SOUZA FERREIRA", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1314808", chamada: 25, nome: "MICKAELLY DE ARAUJO FRAGOSO", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1335067", chamada: 26, nome: "MURILO GARCIA FERNANDES SALES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1266985", chamada: 27, nome: "PEDRO LUCAS WASHINGTON DA SILVA NAKAZONE", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1322951", chamada: 28, nome: "RIKELMY AFONSO DE OLIVEIRA", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1311250", chamada: 29, nome: "SAMUEL LOBO RONDON", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1424009", chamada: 30, nome: "STEPHANY CAROLINE BEZERRA LEITE", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1323487", chamada: 31, nome: "TAHANNYA VITORIA NASCIMENTO FERREIRA", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1269584", chamada: 32, nome: "TAMIRES FLORES RODRIGUES", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1314921", chamada: 33, nome: "VINICIUS DE SOUZA FREITAS", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1327797", chamada: 34, nome: "VINICIUS PEREYRA DIAS", turma: "3º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Sociologia"] },
+      { codigo: "866587", chamada: 35, nome: "VITOR HUGO FARDINO URQUIZA", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "865569", chamada: 36, nome: "VITOR HUGO VARGAS VEIGA", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1276060", chamada: 37, nome: "YOHANNA ESTHER BONFIM WUNDER", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1313797", chamada: 41, nome: "LUCCAS VINICIUS AMBRÓSIO PORCINO", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "884098", chamada: 43, nome: "LORRAYNE GONÇALVES PEREIRA", turma: "3º Ano A", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Retida por falta"], retidoFalta: true },
+      { codigo: "1312494", chamada: 46, nome: "SAMUEL PEREIRA MOLINA", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "864779", chamada: 47, nome: "RAYSA KAMILLY CONCEIÇÃO PEREZ", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "867133", chamada: 48, nome: "VICTOR EMANUEL MELGAREJO CARDOSO", turma: "3º Ano A", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+
+      // ================= 3º ANO B - ENSINO MÉDIO =================
+      { codigo: "1311106", chamada: 1, nome: "ALEIDA LEMOS DE CARVALHO DA SILVA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1323834", chamada: 4, nome: "CARLOS AUGUSTO DAMACENO MONTEIRO", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1314464", chamada: 5, nome: "CARMEM GIOVANNA SOARES GONÇALES", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1329767", chamada: 6, nome: "CLARA DE AQUINO DA SILVA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1315731", chamada: 7, nome: "DALVA MARIA PROENÇA DE ARRUDA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1312588", chamada: 8, nome: "DIONÍSIO CALONGA DA SILVA FILHO", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1313415", chamada: 9, nome: "EDLYN JOANA ROMA PANTOJA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1285943", chamada: 10, nome: "EMANUEL ROA DE CARVALHO", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "931485", chamada: 11, nome: "GIULIA EDUARDA SIMÃO SOARES", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1312917", chamada: 12, nome: "ITALO DA SILVA ARRUDA DOS SANTOS", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1318048", chamada: 14, nome: "JOÃO PEDRO RUAS BRITTIZ", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1312571", chamada: 16, nome: "JULIA EMÍLIA NASCIMENTO FERREIRA DA SILVA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1314564", chamada: 18, nome: "KAUANY HELLEN NUNES GARAY", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1320096", chamada: 19, nome: "KAUANY RODRIGUES DE ARRUDA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1316947", chamada: 20, nome: "LOHAINNY TONELLE DA SILVA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1285958", chamada: 21, nome: "LUAHA GOMES NAVARROS", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1320601", chamada: 23, nome: "MARIA EDUARDA PEREIRA DOS SANTOS AQUINO", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1321273", chamada: 24, nome: "MARIA VICTORIA MAGALHÃES GIL", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1202757", chamada: 25, nome: "MARLON JOÃO DA SILVA GONÇALVES", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1320194", chamada: 26, nome: "MATHEUS CAMILO CACEREZ MENDES", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1278063", chamada: 27, nome: "MATHEUS FELIPE FERNANDEZ DA CONCEIÇÃO", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1341370", chamada: 28, nome: "MAYSA DE ÁVILA GONÇALVES", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1310332", chamada: 29, nome: "MIRIA JÉSSICA DA SILVA SANTOS", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1313221", chamada: 30, nome: "MONIQUE CUELLAR DA SILVA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1368374", chamada: 31, nome: "NAYARA JULIÃO DA SILVA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1366492", chamada: 32, nome: "RAYSSA MARIA PEREIRA GARCIA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1300268", chamada: 33, nome: "RHAYKA BEATRIZ ALVES DE OLIVEIRA RODRIGUES", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1338055", chamada: 38, nome: "ANA LIDIA PEREIRA FLORIANO", turma: "3º Ano B", etapa: "Ensino Médio", status: "Exame Final", disciplinas: ["Física"] },
+      { codigo: "1207480", chamada: 40, nome: "LUIZ CARLOS DE ARRUDA CESARIO DA SILVA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1319270", chamada: 42, nome: "CLARA ALICE MORAES MAIA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1424788", chamada: 43, nome: "PEDRO BRUNO MASSAVY GARCIA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1290215", chamada: 45, nome: "ALYSSON DE DEUS MENEGON LIMA", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] },
+      { codigo: "1283408", chamada: 46, nome: "MARIA CLARA DE ARAÚJO ANDRADE", turma: "3º Ano B", etapa: "Ensino Médio", status: "Aprovado", disciplinas: [] }
+    ];
+
+    const TURMAS = [
+      "Todas as Turmas",
+      "7º Ano A",
+      "8º Ano A",
+      "9º Ano A",
+      "1º Ano A",
+      "1º Ano B",
+      "2º Ano A",
+      "2º Ano B",
+      "3º Ano A",
+      "3º Ano B"
+    ];
+
+    let turmaSelecionada = "Todas as Turmas";
+    let statusSelecionado = "todos";
+    let termoBusca = "";
+
+    function normalizarTexto(str) {
+      return str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function renderizarAbasTurmas() {
+      const container = document.getElementById("turmasTabs");
+      container.innerHTML = TURMAS.map(turma => `
+        <button type="button" class="turma-btn ${turma === turmaSelecionada ? "active" : ""}" data-turma="${turma}">
+          ${turma}
+        </button>
+      `).join("");
+
+      container.querySelectorAll(".turma-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          turmaSelecionada = btn.dataset.turma;
+          renderizarAbasTurmas();
+          atualizarTabela();
+        });
+      });
+    }
+
+    function atualizarIndicadores(listaPorTurma) {
+      const total = listaPorTurma.length;
+      const aprovados = listaPorTurma.filter(a => a.status === "Aprovado").length;
+      const exame = listaPorTurma.filter(a => a.status === "Exame Final").length;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statTurmaLabel").textContent = turmaSelecionada;
+
+      document.getElementById("statAprovados").textContent = aprovados;
+      document.getElementById("statAprovadosPct").textContent = total
+        ? `${((aprovados / total) * 100).toFixed(1).replace(".", ",")}% da turma`
+        : "0%";
+
+      document.getElementById("statExame").textContent = exame;
+      document.getElementById("statExamePct").textContent = total
+        ? `${((exame / total) * 100).toFixed(1).replace(".", ",")}% da turma`
+        : "0%";
+    }
+
+    function atualizarTabela() {
+      const listaPorTurma = turmaSelecionada === "Todas as Turmas"
+        ? ESTUDANTES
+        : ESTUDANTES.filter(e => e.turma === turmaSelecionada);
+
+      atualizarIndicadores(listaPorTurma);
+
+      const buscaNormalizada = normalizarTexto(termoBusca.trim());
+
+      const filtrados = listaPorTurma.filter(est => {
+        const matchStatus = statusSelecionado === "todos" || est.status === statusSelecionado;
+        const matchBusca = !buscaNormalizada ||
+          normalizarTexto(est.nome).includes(buscaNormalizada) ||
+          est.codigo.includes(buscaNormalizada);
+        return matchStatus && matchBusca;
+      });
+
+      const tbody = document.getElementById("studentsTableBody");
+      const emptyState = document.getElementById("emptyState");
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+
+      tbody.innerHTML = filtrados.map((est, index) => {
+        let badgeHtml = "";
+        if (est.status === "Aprovado") {
+          badgeHtml = `<span class="badge-status badge-aprovado">✅ Aprovado</span>`;
+        } else if (est.retidoFalta && est.disciplinas.length === 1) {
+          badgeHtml = `<span class="badge-status badge-retido">🚫 Retido por Falta</span>`;
+        } else {
+          badgeHtml = `<span class="badge-status badge-exame">⚠️ Exame Final</span>`;
+        }
+
+        return `
+          <tr data-index="${index}" tabindex="0" role="button" aria-label="Ver detalhes de ${est.nome}">
+            <td class="col-chamada">${String(est.chamada).padStart(2, "0")}</td>
+            <td class="col-codigo">${est.codigo}</td>
+            <td>
+              <span class="student-name">${est.nome}</span>
+              <span class="student-hint">Clique para ver situação / disciplinas</span>
+            </td>
+            <td><span class="badge-turma">${est.turma}</span></td>
+            <td>${badgeHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr").forEach(row => {
+        const est = filtrados[Number(row.dataset.index)];
+        row.addEventListener("click", () => abrirModal(est));
+        row.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            abrirModal(est);
+          }
+        });
+      });
+    }
+
+    function abrirModal(est) {
+      document.getElementById("modalStudentName").textContent = est.nome;
+      document.getElementById("modalTurma").textContent = `${est.turma} (${est.etapa})`;
+      document.getElementById("modalCodigoChamada").textContent = `Cód. ${est.codigo} • Chamada nº ${est.chamada}`;
+
+      const box = document.getElementById("modalDisciplinasBox");
+      const title = document.getElementById("modalStatusTitle");
+      const content = document.getElementById("modalDisciplinasContent");
+
+      box.className = "disciplinas-box";
+
+      if (est.status === "Aprovado") {
+        box.classList.add("aprovado");
+        title.textContent = "✅ Resultado Final: Aprovado(a)";
+        content.innerHTML = `<p style="font-size: 0.92rem;">Estudante <strong>aprovado(a)</strong> em todos os componentes curriculares no Conselho de Classe Final de 2026.</p>`;
+      } else if (est.retidoFalta && est.disciplinas.length === 1) {
+        box.classList.add("retido");
+        title.textContent = "🚫 Resultado Final: Retido(a) por Infrequência";
+        content.innerHTML = `<div class="tags-list"><span class="disc-tag falta">${est.disciplinas[0]}</span></div>`;
+      } else {
+        box.classList.add("exame");
+        title.textContent = "⚠️ Componentes Curriculares em Exame Final:";
+        const tags = est.disciplinas.map(d => {
+          const isFalta = d.toLowerCase().includes("falta");
+          return `<span class="disc-tag ${isFalta ? "falta" : ""}">${d}</span>`;
+        }).join("");
+        content.innerHTML = `<div class="tags-list">${tags}</div>`;
+      }
+
+      document.getElementById("studentModal").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("studentModal").classList.remove("open");
+    }
+
+    // EVENTOS INICIAIS
+    document.getElementById("searchInput").addEventListener("input", e => {
+      termoBusca = e.target.value;
+      atualizarTabela();
+    });
+
+    document.querySelectorAll(".status-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".status-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        statusSelecionado = btn.dataset.status;
+        atualizarTabela();
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", fecharModal);
+    document.getElementById("footerCloseBtn").addEventListener("click", fecharModal);
+    document.getElementById("studentModal").addEventListener("click", e => {
+      if (e.target.id === "studentModal") fecharModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") fecharModal();
+    });
+
+    carregarLogo();
+    renderizarAbasTurmas();
+    atualizarTabela();
+  </script>
+</body>
+</html>
